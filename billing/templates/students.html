@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Students</h2>
+
+<form method="get" class="mb-3">
+    <input type="text" name="q" class="form-control mb-2" placeholder="Search student by name" value="{{ query|default:'' }}">
+    
+    <select name="class_filter" class="form-control mb-2">
+        <option value="">All Classes</option>
+        <option value="Playgroup">Playgroup</option>
+        <option value="Nursery">Nursery</option>
+        <option value="Jr.Kg">Jr.Kg</option>
+        <option value="Sr.Kg">Sr.Kg</option>
+        <option value="1st">1st</option>
+        <option value="2nd">2nd</option>
+    </select>
+
+    <button class="btn btn-primary">Filter</button>
+</form>
+
+<a href="/add-student" class="btn btn-success mb-3">Add Student</a>
+
+{% for class_name, students in grouped_students.items %}
+<h4 class="mt-4">Class: {{ class_name }}</h4>
+<table class="table">
+<tr><th>Name</th><th>Fees</th><th>Action</th></tr>
+{% for s in students %}
+<tr>
+<td>{{ s.name }}</td>
+<td>
+Total: ₹{{ s.total }} <br>
+Paid: ₹{{ s.paid }} <br>
+Pending: ₹{{ s.pending }}
+</td>
+<td>
+{% if s.pending == 0 %}<span style="color:red; font-weight:bold;">NILL</span>
+{% else %}
+    <a href="/create-bill/{{ s.id }}" class="btn btn-success btn-sm">Create Bill</a>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endfor %}
+
+{% endblock %}

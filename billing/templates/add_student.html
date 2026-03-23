@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Student</h2>
+<form method="post">{% csrf_token %}
+<input name="name" class="form-control mb-2" placeholder="Name">
+
+<select name="class_name" class="form-control mb-2">
+    <option value="">Select Class</option>
+    <option value="Playgroup">Playgroup</option>
+    <option value="Nursery">Nursery</option>
+    <option value="Jr.Kg">Jr.Kg</option>
+    <option value="Sr.Kg">Sr.Kg</option>
+    <option value="1st">1st</option>
+    <option value="2nd">2nd</option>
+</select>
+
+<input name="parent_name" class="form-control mb-2" placeholder="Parent Name">
+<input name="phone" class="form-control mb-2" placeholder="Phone">
+<button class="btn btn-success">Save</button>
+</form>
+{% endblock %}

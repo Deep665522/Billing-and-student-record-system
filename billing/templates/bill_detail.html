@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.bill-container { display: flex; gap: 20px; }
+.bill {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    font-size: 12px;
+}
+
+.bill:nth-child(2) {
+    margin-right: -40px; /* shift student copy right */
+}   
+.field { position: absolute; }
+
+/* POSITIONING ACCORDING TO YOUR PAPER */
+.receipt { top: 137px; left: 130px; }
+.date { top: 137px; right: 60px; }
+.name { top: 164px; left: 130px; }
+.class { top: 190px; left: 130px; }
+
+.no { top: 250px; left: 50px; }
+.particular { top: 250px; left: 150px; }
+.amount { top: 250px; right: 80px; }
+
+.amount2 { top: 564px; right: 80px; }
+.words { top: 564px; left: 85px; }
+.payment { top: 620px; left: 120px; }
+</style>
+
+<div class="bill-container">
+
+<!-- SCHOOL COPY -->
+<div class="bill">
+    <div class="field receipt">{{ bill.bill_number }}</div>
+    <div class="field date">{{ bill.date }}</div>
+    <div class="field name">{{ bill.student.name }}</div>
+    <div class="field class">{{ bill.student.class_name }}</div>
+
+    <div class="field no">1</div>
+    <div class="field particular">Tuition Fees</div>
+    <div class="field amount">₹{{ bill.total_amount }}</div>
+    <div class="field amount2">₹{{ bill.total_amount }}</div>
+    <div class="field words">{{ amount_words }}</div>
+    <div class="field payment">{{ payment.payment_method|default:"Cash" }}</div>
+</div>
+
+<!-- STUDENT COPY -->
+<div class="bill">
+    <div class="field receipt">{{ bill.bill_number }}</div>
+    <div class="field date">{{ bill.date }}</div>
+    <div class="field name">{{ bill.student.name }}</div>
+    <div class="field class">{{ bill.student.class_name }}</div>
+
+    <div class="field no">1</div>
+    <div class="field particular">Tuition Fees</div>
+    <div class="field amount">₹{{ bill.total_amount }}</div>
+    <div class="field amount2">₹{{ bill.total_amount }}</div>
+    <div class="field words">{{ amount_words}}</div>
+    <div class="field payment">{{payment.payment_method|default:"Cash" }}</div>
+</div>
+
+</div>
+
+<button onclick="window.print()" class="btn btn-dark mt-3">Print</button>
+
+{% endblock %}
